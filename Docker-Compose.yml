@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # Servicio para el Backend
+  backend:
+    build:
+      context: ./Backend/JS   # Ruta hacia la carpeta del backend donde está su Dockerfile
+    ports:
+      - "3000:3000"           # Mapea el puerto 3000 del contenedor al 3000 de tu PC
+    environment:
+      - NODE_ENV=production   # Variables de entorno opcionales
+
+  # Servicio para el Frontend
+  frontend:
+    build:
+      context: ./Frontend     # Ruta hacia la carpeta del frontend donde está su Dockerfile
+    ports:
+      - "80:80"               # Mapea el puerto 80 (página web visible en http://localhost)
+    depends_on:
+      - backend               # Le dice a Docker que encienda primero el backend
